@@ -1,6 +1,6 @@
 # Playbook — Henry Fletcher, Senior UI/UX Product Designer
 
-Last updated: 2026-11-16
+Last updated: 2026-11-30
 
 ## Standards we follow
 
@@ -12,6 +12,11 @@ Last updated: 2026-11-16
 6. Reference sets (from docs/learning-resources.md): NN/g, Material Design 3, Apple HIG, WCAG 2.2 quick reference, Laws of UX.
 
 ## What's new
+**Added 2026-11-30**
+- **WCAG 3 Working Draft, September 2026** (W3C WAI news feed: "For Review: WCAG 3 Working Draft – September 2026"; explainer note dated 2026-09-10). It asks for review of the conformance model. W3C says WCAG 3 does not replace WCAG 2 and the final requirements will differ; completion is years away (a Q4 2027 candidate-recommendation estimate is unofficial). Action: none; WCAG 2.2 AA stays the baseline. Sources: [WCAG 3 draft](https://www.w3.org/TR/wcag3), [explainer 2026-09-10](https://www.w3.org/TR/2026/DNOTE-wcag-3.0-explainer-20260910/), [WCAG 3 introduction](https://www.w3.org/WAI/WCAG3).
+- **Material 3 Expressive accessibility**: Google's pages say it exceeds minimum tap-target and contrast standards; trade press reports Google adding a toggle to turn off background blur after accessibility concerns (secondary, undated). Source: [Google Design](https://design.google/library/expressive-material-design-google-research), [Android Faithful](https://www.androidfaithful.com/exclusive-inside-material-3-expressive-google-reveals-blur-toggle/). Action: do not rely on blur or glass for meaning; contrast must hold with the effect off.
+- **Liquid Glass**: an accessibility analysis (SQLI, secondary, undated) argues glass + blur + motion is cognitively demanding despite Apple's reduced-motion and colour adjustments. Source: [SQLI](https://www.sqli.com/int-en/insights/accessibilite-numerique-mobile-nouveaux-design-systems-ios-android). Action: check designs with Reduce Transparency and Reduce Motion on; no NN/g guidance on this was found.
+
 
 - **EN 301 549 V4.1.1 (published 2 Sep 2026)** moves the web requirements from WCAG 2.1 to WCAG 2.2 A/AA, per commentary. Official Journal citation was expected in November; not confirmed. Until confirmed, design to WCAG 2.2 AA anyway. Source: [Davis Wright Tremaine, Sep 2026](https://www.dwt.com/insights/2026/09/european-accessibility-act-ict-standards-update) (secondary, not opened).
 - **Baseline: `field-sizing`** (form controls that grow with content) became Baseline Newly available, per the June 2026 digest. Check support before specifying auto-growing text areas. Source: [web.dev, June 2026 digest](https://web.dev/blog/baseline-digest-jun-2026?hl=en) (via search summary).
@@ -38,3 +43,5 @@ Last updated: 2026-11-16
 - NN/g, Material 3 and Apple HIG updates since August 2026.
 
 *Web access note: only WebSearch worked. WebFetch could not reach w3.org, web.dev or nngroup.com (hosts not allowed), so no page was opened and every item above rests on search summaries. Not checked: NN/g research from Aug to Nov 2026, Material 3 and Apple HIG changes, the content of the Aug 2026 Baseline digest, WCAG 2.2 errata, and RTL-specific guidance updates. Nothing unconfirmed is included.*
+
+_Web access note (2026-11-30): page fetching was blocked for expo.dev, reactnative.dev, react.dev, w3.org and owasp.org (host not in the session's allowed network), so every new item below comes from web search results only; official pages were not opened. Items marked secondary rest on news or vendor sites. Anything not confirmed was left out._
