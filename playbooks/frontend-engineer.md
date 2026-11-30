@@ -1,5 +1,5 @@
 # Playbook — Emily Harrington, Senior Frontend & Web Engineer
-Last updated: 2026-11-16
+Last updated: 2026-11-30
 
 ## Standards we follow
 - Semantic HTML and keyboard support first; ARIA only fills real gaps. Every control has an accessible name that includes its visible text.
@@ -13,6 +13,10 @@ Last updated: 2026-11-16
 - Pin dependency versions that are at least two weeks old; run `npm audit`.
 
 ## What's new
+**Added 2026-11-30**
+- **WCAG 3 Working Draft, September 2026** (W3C WAI news feed: "For Review: WCAG 3 Working Draft – September 2026"; explainer note dated 2026-09-10). It asks for review of the conformance model. W3C says WCAG 3 does not replace WCAG 2 and the final requirements will differ; completion is years away (a Q4 2027 candidate-recommendation estimate is unofficial). Action: none; WCAG 2.2 AA stays the baseline. Sources: [WCAG 3 draft](https://www.w3.org/TR/wcag3), [explainer 2026-09-10](https://www.w3.org/TR/2026/DNOTE-wcag-3.0-explainer-20260910/), [WCAG 3 introduction](https://www.w3.org/WAI/WCAG3).
+- **npm supply-chain worms ("Mini Shai-Hulud")**: on 2026-05-11 the TanStack compromise abused a hijacked release workflow plus npm's OIDC trusted publishing, not a stolen token; later waves in June and July 2026 (Unit 42 timeline). The Cloud Security Alliance's mitigation: restrict the OIDC subject claim to one branch and workflow. npm also revoked classic tokens (Chainguard). Action: keep pinning versions at least two weeks old, run `npm audit`, never run install scripts from fresh versions, and keep CI publish rights narrow. Sources: [CSA research note](https://labs.cloudsecurityalliance.org/research/csa-research-note-mini-shai-hulud-ai-supply-chain-20260513-c/), [Unit 42](https://unit42.paloaltonetworks.com/monitoring-npm-supply-chain-attacks/), [Chainguard](https://www.chainguard.dev/de-DE/unchained/npm-update-to-harden-their-supply-chain-and-points-to-consider). Mostly before the 3-month window; kept because it is active.
+
 Items are dated; "secondary" means a news or vendor site, not the project's own page. Only search results were available (see note), so official pages were not opened.
 - **Next.js 16.4** released 2026-10-06 (per a CodeZine report and BuildMVPFast, secondary; the official post lists lazy compilation, smaller Turbopack output, React 19.3 features and Cache Components improvements). Secondary sources say Cache Components become the default for new apps. A security patch is listed on 2026-10-14 (Releasebot, secondary). Action: for any Next.js project, check the installed version against the official security advisory before the next build. Sources: [nextjs.org/blog/next-16-4](https://nextjs.org/blog/next-16-4), [CodeZine](https://codezine.jp/news/detail/29959), [Releasebot](https://releasebot.io/updates/vercel/next-js). Most of our work is static Vite + React, so this is awareness, not an action.
 - **Baseline, September 2026 roundup** (web.dev, published 2026-10-02): features reaching Baseline Newly available after Safari 27 and Firefox 155-157, including the `progress()` and `alpha()` CSS functions, scroll anchoring, and `cookieStore.set()` `maxAge`. Pairings came from machine-translated copies of the page, so confirm on the English page before using any of them. Source: [web.dev/blog/web-platform-09-2026](https://web.dev/blog/web-platform-09-2026). Action: check Baseline status on MDN or web.dev before using a new CSS or JS feature.
@@ -21,7 +25,6 @@ Items are dated; "secondary" means a news or vendor site, not the project's own 
 - **Chrome 155 and 156** (Chrome for Developers, WebGPU update dated 2026-10-07; Chrome 156 beta post, date not shown). Source: [developer.chrome.com/blog](https://developer.chrome.com/blog). No action identified.
 - **WCAG 3.0 drafts**: Working Draft dated 2026-03-03; the WCAG 3 introduction page says updated drafts were published in September 2026 (contents not confirmed). Still not a compliance standard; WCAG 2.2 AA stays our baseline. Sources: [W3C WAI news 2026-03-03](https://www.w3.org/WAI/news/2026-03-03/wcag3), [WCAG 3 introduction](https://www.w3.org/WAI/WCAG3).
 - **Just outside the 3-month window (context):** TypeScript 7.0, the Go-based native compiler, released 2026-07-08 (about 10x faster than 6.0 per the RC post; no stable JS API until 7.1; the 6.0 compiler is exposed as `tsc6`). Sources: [TypeScript 7.0 RC, 2026-06-18](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0-rc/), [InfoQ, 2026-08](https://infoq.com/news/2026/08/typescript-7-released/). Action: try `tsc -b` timing on a branch when a project needs it; check that our lint/test tooling does not need the JS API first.
-- **Context:** React 19.2 (2025-10-01) added `Activity`, `useEffectEvent` and Performance Tracks. Source: [react.dev/blog/2025/10/01/react-19-2](https://www.react.dev/blog/2025/10/01/react-19-2). Our projects use React 19. A third-party page puts the latest 19.2 patch at 19.2.7 (2026-06-01); not confirmed officially.
 
 ## Lessons from our projects
 - **todo-app F-1:** two tabs, last write wins. Listen for the `storage` event on the versioned key and reload state, or document the limitation.
@@ -45,3 +48,5 @@ Items are dated; "secondary" means a news or vendor site, not the project's own 
 - Not reached this session: react.dev, nextjs.org, web.dev, developer.chrome.com, devblogs.microsoft.com, MDN.
 
 _Web access note: page fetching was blocked for every site tried (react.dev, nextjs.org, web.dev, developer.chrome.com, devblogs.microsoft.com), so all items come from web search results only; official pages were not opened. Items marked secondary rest on news or vendor sites. Not checked: the official React and Next.js release posts since August, TypeScript 7.x updates after July, Chrome 155/156 stable notes, WCAG 3 September 2026 draft contents, and anything published in November 2026._
+
+_Web access note (2026-11-30): page fetching was blocked for expo.dev, reactnative.dev, react.dev, w3.org and owasp.org (host not in the session's allowed network), so every new item below comes from web search results only; official pages were not opened. Items marked secondary rest on news or vendor sites. Anything not confirmed was left out._

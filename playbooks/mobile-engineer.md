@@ -1,6 +1,6 @@
 # Playbook — Thomas Hughes, Senior Mobile Application Engineer
 
-Last updated: 2026-11-16
+Last updated: 2026-11-30
 
 ## Standards we follow
 
@@ -14,6 +14,13 @@ Last updated: 2026-11-16
 - Architecture changes go through the Technical Lead.
 
 ## What's new
+**Added 2026-11-30**
+- **Apple minimum deployment target, 2026-09-09**: iOS/iPadOS apps uploaded to App Store Connect must target iOS 13 or later (Apple upcoming-requirements page, from search). Action: check `IPHONEOS_DEPLOYMENT_TARGET` is 13+ (Expo defaults are higher). Source: [Apple SDK minimum requirements](https://developer.apple.com/news/upcoming-requirements/).
+- **Xcode 26 / iOS 26 SDK required since 2026-04-28** (context, same Apple page). The next bump (Xcode 27 / iOS 27 SDK) is rumoured for about April 2027 in a developer-forum thread only; Apple has not confirmed it. Source: [forum thread](https://developer.apple.com/forums/thread/839939).
+- **Google Play**: new apps and updates must target Android 16 (API 36) since 2026-08-31 (extension requests ran to 2026-11-01; context, just before the window). No date published yet for API 37. Source: [Play target API requirements](https://developer.android.com/google/play/requirements/target-sdk).
+- **Expo SDK 57** moves React Native 0.85 to 0.86 and keeps React 19.2; its changelog says a Hermes V1 memory regression in SDK 56 was fixed. Release date not confirmed from search. Expo's SDK 55 changelog also carries a 2026-08-13 note that Hermes V1 opt-in apps may see memory and dev-startup regressions. Action: stay on a stable SDK, avoid the Hermes V1 opt-in, and read the changelog before upgrading. Sources: [SDK 57](https://expo.dev/changelog/sdk-57), [SDK 55](https://expo.dev/changelog/sdk-55).
+- **Context:** SDK 56 released 2026-05-21 with React Native 0.85 (RN 0.85 post dated 2026-04-07 per a secondary source); SDK 55 (2026-02-25) removed the legacy architecture. Source: [SDK 56](https://expo.dev/changelog/sdk-56).
+
 
 Window checked: 2026-08-16 to 2026-11-16. Items before the window are marked "context" because they set the baseline we build on.
 
@@ -47,3 +54,5 @@ Window checked: 2026-08-16 to 2026-11-16. Items before the window are marked "co
 - Maestro: confirm 2.9 to 2.11 changelogs and dates, then update our flows for light/dark testing.
 
 *Web access note: expo.dev, reactnative.dev, maestro.dev, support.google.com, techdevnotes.com and releases.sh could not be fetched (blocked in this session). Only developer.android.com and developer.apple.com were read directly. All other items come from search-result summaries and are marked where dates or details are unconfirmed. Official React Native and Expo changelog pages, the Play Console policy page, and Maestro release dates still need a direct check.*
+
+_Web access note (2026-11-30): page fetching was blocked for expo.dev, reactnative.dev, react.dev, w3.org and owasp.org (host not in the session's allowed network), so every new item below comes from web search results only; official pages were not opened. Items marked secondary rest on news or vendor sites. Anything not confirmed was left out._
