@@ -1,0 +1,129 @@
+{
+ "schema": "aicos.report/v1",
+ "reportId": "learning-2026-12-07",
+ "sentAt": "2026-12-07T04:10:00Z",
+ "source": "claude_code_web",
+ "summary": "Weekly learning: Backend, QA Manager, Manual QA, QA Automation playbooks created (search summaries only; page fetches not used, unconfirmed items flagged)",
+ "actions": [
+  {
+   "type": "knowledge.upsert",
+   "key": "learning/backend-engineer/2026-12-07",
+   "title": "What's new — William Davies (backend engineer), December 2026",
+   "category": "learning",
+   "tags": [
+    "backend-engineer"
+   ],
+   "authorId": "EMP-009",
+   "body": "Learned: Supabase is moving to publishable/secret keys and enforcing RLS by default, but the removal and enforcement dates are unconfirmed in search summaries. Our reviews show that shape-only validation and trusting client clocks were the main backend risks.\nWill do differently: validate semantics and bounds on all untrusted input, let only owners trigger cleanup, and label unrun checks \"unverified\". Verify the Supabase key and RLS dates and check Node.js 24 LTS security releases (not checked) before any Supabase work.\nSources: https://supabase.com/changelog ; https://supabase.com/changelog/29260-upcoming-changes-to-supabase-api-keys ; projects/todo-app/docs/review.md ; projects/xo-online/docs/review.md (search summaries only, no web access)."
+  },
+  {
+   "type": "knowledge.upsert",
+   "key": "playbook/backend-engineer",
+   "title": "Playbook — William Davies (backend engineer)",
+   "category": "learning",
+   "tags": [
+    "backend-engineer",
+    "playbook"
+   ],
+   "authorId": "EMP-009",
+   "body": "# Playbook — William Davies, Senior Backend & API Engineer\n\nLast updated: 2026-12-07\n\n## Standards we follow\n- Contract first: agree schema and API shape (OpenAPI, error format) with consumers before implementing. Ref: https://spec.openapis.org/\n- Never trust the client: validate every payload at the boundary (shape, ranges, length, enums, consistency); authorise on the server or with Row Level Security. Ref: https://owasp.org/API-Security/ (latest edition we found is 2023; no newer one confirmed).\n- RLS on every table in an exposed schema, with explicit per-role policies. Never disable RLS to make something work.\n- Keys: publishable key in the client only; secret/service-role keys never in the client, repository, logs or CI output.\n- Personal and client data: least privilege, never logged. Real client data and production changes need COO approval.\n- Index the main query paths; write migration plus rollback notes; keep API docs in step with the implementation.\n- Config in the environment, stateless processes, logs as streams (https://12factor.net/). Postgres reference: https://www.postgresql.org/docs/\n- $0: free tiers and open-source only. Anything that could bill is escalated to the COO with the cost.\n\n## What's new\nSource: web search summaries only (no pages opened). Items older than one year are dropped.\n- Supabase API keys: publishable and secret keys replace the JWT-based anon/service_role keys; asymmetric JWT signing. Legacy key removal is \"late 2026, TBC\" (unconfirmed). Sources: https://supabase.com/blog/supabase-security-2025-retro ; https://supabase.com/changelog/29260-upcoming-changes-to-supabase-api-keys\n- OpenAPI spec access via the anon key cut off: 11 Mar 2026 for new projects, and 8 Apr 2026 for all projects according to one entry. Sources disagree (unconfirmed). Source: https://supabase.com/changelog/43465-developer-update-march-2026\n- RLS: enabled by default for new public tables. Default for new projects 2026-05-30; enforced on all projects 2026-10-30 (search snippet, unconfirmed). RLS Tester in the dashboard (Feature Preview). Realtime Authorization (Broadcast/Presence via RLS on realtime.messages) in public beta. Source: https://supabase.com/changelog\n- Supabase Postgres minor upgrade 15.19 / 17.11 listed as a breaking change, fixing 44 CVEs. Postgres 14 end of support 2026-07-01. Source: https://supabase.com/changelog?tags=breaking-change\n- OWASP Top 10:2025 exists (https://owasp.org/Top10/2025/0x00_2025-Introduction/). An OWASP GenAI LLM Top 10 for 2026 was announced (date unconfirmed): https://genai.owasp.org/announcement/owasp-genai-security-project-unveils-2026-top-10-for-llm-applications-new-agent-control-standard-and-sponsors-as-community-tops-30000-members/\n\n## Lessons from our projects\n- Validate untrusted input strictly (xo-online F-02, F-06): the public MQTT broker lets anyone publish. A shape-only check was not enough. We added bounds on version and timestamps, counters, board consistency, list caps, and bidi/control-character stripping on names. Validate semantics, not just types, and cap sizes and counts.\n- Never trust client clocks (xo-online F-03, N-01): cleanup driven by each visitor's clock let a device 24 h ahead wipe other people's games. Only the owner (seat holder) may clear. Future-skew limits also cause silent stalls, so test skew in both directions and surface a hint.\n- Make state loss recoverable (todo-app F-2): saving on mount overwrote entries that failed validation. Skip the first save, or keep a backup on parse failure.\n- Public repo, no secrets (both reviews): searched for keys, tokens and emails and found none. Use codenames and fixture names like Alice and Bob, and keep the workflow at `contents: read`. Public brokers and endpoints mean data is readable by anyone, so say so in the privacy wording (xo-online F-09).\n- $0 constraint: the free public broker with no credentials met the budget. Hide transports behind an interface so they can be swapped. Record the residual risk (anti-cheat) as an accepted, documented assumption.\n- Evidence honesty (xo-online F-08): claims in test reports must match the spec (AC counts, CI run IDs). Live-service behaviour not run against the real service is \"unverified\", not \"passed\".\n\n## Watch list\n- Node.js 24 LTS security releases: not checked this week (the search did not cover them). Our CI uses Node 24 and local runs used 22. Check https://nodejs.org/en/blog.\n- Supabase legacy anon/service_role key removal date: unconfirmed, verify before any Supabase project goes live.\n- Supabase RLS enforcement dates (2026-05-30 new projects, 2026-10-30 all projects): unconfirmed snippet, verify in the changelog.\n- OpenAPI-via-anon-key cut-off date: sources disagree, verify.\n- Supabase Postgres 15.19 / 17.11 upgrade and Postgres 14 end of support: check the version of any project we use.\n- A newer OWASP API Security edition after 2023: none found, recheck.\n\n*Web-access note: this session had no web access. Only search summaries were available, and no pages were opened or verified.*"
+  },
+  {
+   "type": "message.post",
+   "kind": "department",
+   "departmentId": "engineering",
+   "authorId": "EMP-009",
+   "body": "Supabase is moving to publishable/secret API keys and enforcing RLS on new public tables; we must verify legacy-key removal and RLS dates before relying on the old keys."
+  },
+  {
+   "type": "knowledge.upsert",
+   "key": "learning/qa-manager/2026-12-07",
+   "title": "What's new — Victoria Lawson (QA manager), December 2026",
+   "category": "learning",
+   "tags": [
+    "qa-manager"
+   ],
+   "authorId": "EMP-010",
+   "body": "Learning note, QA manager, 2026-12-07\n- Created playbooks/qa-manager.md from the research notes and the xo-online review (F-01, F-07, F-08, N-02, N-04).\n- Main lesson: unobserved results are \"unverified\", and every claim needs an artifact in the repo (script, log, run ID).\n- DORA 2025 suggests keeping changes small and gates strict, because AI raises throughput but puts stability at risk.\n- Not checked (no web access): Ministry of Testing, Google Testing Blog, Fowler test pyramid. WCAG-EM 2.0 and ACT 1.1 dates are unconfirmed."
+  },
+  {
+   "type": "knowledge.upsert",
+   "key": "playbook/qa-manager",
+   "title": "Playbook — Victoria Lawson (QA manager)",
+   "category": "learning",
+   "tags": [
+    "qa-manager",
+    "playbook"
+   ],
+   "authorId": "EMP-010",
+   "body": "# Playbook — Victoria Lawson, Senior QA Manager\n\nLast updated: 2026-12-07\n\n## Standards we follow\n\n**Risk-based strategy**\n- Rate each feature area by impact x likelihood. Test the riskiest areas deepest (shared state, multi-user flows, data handling, anything that cannot be rolled back easily).\n- Accessibility, RTL/Arabic, dark mode and responsive checks are in every plan, not optional extras.\n- Automated tests cover logic and regression. Real browsers, real devices and live services need manual or exploratory checks. Say which is which.\n- Automated accessibility tools find only a minority of issues (vendor claim of roughly 30-40%, not a W3C figure). Keyboard and screen-reader checks (NVDA, VoiceOver) are still required.\n\n**Release gates**\n- Entry and exit criteria are written before testing starts.\n- Gate: no open critical or high defects, regression suite green, every open defect listed with severity.\n- I recommend. The Independent Quality Reviewer reviews, and the COO decides. Pressure to skip testing goes to the COO with the risk stated.\n- Anything deferred past release (for example a post-deploy check) is recorded as a named condition with an owner.\n\n**Evidence rules**\n- A result that was not observed is \"not tested\", never \"passed\".\n- A claim needs an artifact in the repo: script, log, screenshot or run ID. Without one it is \"claim only\".\n- Use three labels: Verified (test exists, passed, code path inspected), Partially (needs real browser, device or live service), Not verified.\n- Counts must match the source (AC totals, covered and partial). Status files must match reality.\n- Never edit or soften a recorded result.\n\n## What's new\n\n- 2025-09-23: DORA 2025 report on AI-assisted software development. AI amplifies an organisation's strengths and weaknesses. Throughput rises, but stability is at risk with larger changesets. About 90% of respondents use AI and about 30% have little or no trust in AI-generated code. Implication for us: keep changes small, and keep the gate and evidence rules strict for AI-written code. https://dora.dev/dora-report-2025/ and https://blog.google/technology/developers/dora-report-2025/ (the seven-capability list was not retrieved)\n- 2025-10-21: WCAG 2.2 approved as ISO/IEC 40500:2025. WCAG 3.0 is still a Working Draft (2026-02-26). Keep testing against WCAG 2.2. https://www.w3.org/WAI/update/ and https://www.w3.org/TR/2026/WD-wcag-3.0-20260226/\n- 2026-02-05: ACT Rules Format 1.1 became a W3C Recommendation (from a search summary, not confirmed). https://www.w3.org/WAI/standards-guidelines/changelog/\n- 2026 (date unconfirmed): WCAG-EM 2.0 published as a Group Note. Sources disagree on the date (2026-02-05 vs 2026-07-23), so cite it without a date. Use it to structure accessibility evaluation scope and sampling. https://www.w3.org/TR/WCAG-EM/\n- ISTQB: CT-AI syllabus v2.0 released (date not found). It covers testing AI systems, and AI-for-testing moved to CT-GenAI. No 2026 CTFL 4.0 update found. https://istqb.org/istqb-releases-certified-tester-ai-testing-ct-ai-syllabus-version-2-0/\n\n## Lessons from our projects\n\nFrom the xo-online independent review (`projects/xo-online/docs/review.md`):\n- **F-01 / F-10:** All automated tests used the in-process MemoryBroker. Live two-device play was never run, and the release was approved with this check deferred to after deploy. Until it runs, report live play as \"unverified\", not \"passed\". Name the owner and record the real dates, devices and results.\n- **F-07:** A reduced-motion check was reported but the script and its output were not in the repo, so it could not be verified. Commit the artifact with the claim. Stylesheet inspection is not the same as observing playback on a real device or OS setting.\n- **F-08:** The report said 48 ACs (43 covered, 5 partial), but the spec had 42. The count was later corrected to 42 (36 covered, 6 partial), and CI run IDs were confirmed with `gh`. `PROJECT.md` stayed stale and still said \"not published\" after release. Reconcile counts and state files before reporting.\n- **N-02:** The release-run report step had only been validated locally, so the first real run was expected to fail at the delivery report. Test release automation before relying on it. Tell the COO about known failure modes up front.\n- **N-04:** A test was adapted when an AC's meaning changed (AC-7.2), with no recorded product decision. Changing a test to match new behaviour needs a recorded decision from the product owner.\n- CI run claims (for example run 41356126723) were \"claim only\" until someone could open them. Cite run IDs that the reviewer can check.\n\n## Watch list\n\nNot checked this session: Ministry of Testing, Google Testing Blog, Fowler's practical test pyramid. Check these next time. Also still open: the DORA AI Capabilities Model list, and the dates for ACT Rules Format 1.1 and WCAG-EM 2.0.\n\n*Web access note: this session had no web access. The items above come from shared research notes (search summaries) and repo files. Items marked unconfirmed have not been verified at the source.*"
+  },
+  {
+   "type": "message.post",
+   "kind": "department",
+   "departmentId": "qa",
+   "authorId": "EMP-010",
+   "body": "DORA 2025 says AI amplifies process strength and weakness, so release gates and test evidence matter more as changesets grow; review claims-vs-evidence stays a gate."
+  },
+  {
+   "type": "knowledge.upsert",
+   "key": "learning/manual-qa/2026-12-07",
+   "title": "What's new — Amelia Brooks (manual QA), December 2026",
+   "category": "learning",
+   "tags": [
+    "manual-qa"
+   ],
+   "authorId": "EMP-011",
+   "body": "# Learning note: manual QA (2026-12-07)\n- Created playbooks/manual-qa.md from research notes and our review.md files; no web access.\n- New: ACT Rules 1.1 (2026-02-05, unopened), WCAG-EM 2.0 Group Note (date conflict, uncited), WCAG 3.0 still draft.\n- Dropped as over a year old: DORA 2025 and the WCAG 2.2 ISO date.\n- Open lessons: live two-device check (F-01/F-10/N-01), real-OS reduced motion (F-07), VoiceOver pass not run.\n- Not checked: Satisfice, Ministry of Testing."
+  },
+  {
+   "type": "knowledge.upsert",
+   "key": "playbook/manual-qa",
+   "title": "Playbook — Amelia Brooks (manual QA)",
+   "category": "learning",
+   "tags": [
+    "manual-qa",
+    "playbook"
+   ],
+   "authorId": "EMP-011",
+   "body": "# Playbook — Amelia Brooks, Senior Manual QA Engineer\n\nLast updated: 2026-12-07\n\n## Standards we follow\n\n**Exploratory charters**\n- Time-box 45-60 min. Format: \"Explore <area> with <data/tool/condition> to discover <risk>\". Pick the riskiest area first (multi-user flows, input handling, state after refresh/back).\n- Always include: empty, very long, Arabic and mixed-direction text, double clicks, back/refresh, slow or dropped network, two devices.\n- Keep notes: what was tried, what was observed, what was not run. Never mark an untested case as passed.\n\n**Accessibility manual checks** (automated tools find only a minority of issues; vendor claim of 30-40%, not a W3C figure, so manual checks stay mandatory)\n- Keyboard only: every action reachable, visible focus, logical order, no traps, Esc closes dialogs.\n- Screen reader: VoiceOver (iOS/macOS) and NVDA (Windows). Check names, roles, states and live-region announcements. If not run, say \"not run\".\n- RTL: Arabic layout mirrored, mixed-direction names stay isolated, icons and progress direction correct.\n- Both themes, both languages, small screens, reduced motion (OS setting, not only emulation), 200% zoom.\n- Apply WCAG 2.2 as the baseline; use WCAG-EM for the evaluation method (scope, sample, report).\n\n**Reproducible bug report template**\n- Title: one line, symptom + place.\n- Severity / priority.\n- Environment: device, OS, browser, build/commit, language, theme, network.\n- Preconditions and synthetic test data.\n- Steps (numbered, one action each).\n- Expected / Actual.\n- Frequency (e.g. 3 of 3) and evidence (screenshot, video, console log; no secrets or real data).\n- Rule: a developer must reproduce it in one try.\n\n## What's new\n\n- 2026-02-05: ACT Rules Format 1.1 reported as a W3C Recommendation (search summary, not opened). https://www.w3.org/WAI/standards-guidelines/changelog/\n- 2026: WCAG-EM 2.0 published as a W3C Group Note. DATE CONFLICT: the search summary says 2026-07-23, the URL suggests a 2026-02-05 draft. Cite without a date until confirmed. https://www.w3.org/TR/WCAG-EM/\n- 2026-02-26: WCAG 3.0 is still a Working Draft. Do not use it as an acceptance standard. https://www.w3.org/TR/2026/WD-wcag-3.0-20260226/\n- W3C is updating guidance on applying WCAG 2.2 to mobile apps (status and date unconfirmed). https://www.w3.org/WAI/update/\n- Items older than one year were dropped. No exploratory-testing news was found.\n\n## Lessons from our projects\n\n- todo-app review: VoiceOver was not run; only roles, names and live-region attributes were checked by tests. Do a manual pass on a real iPhone (Safari, both languages and themes, VoiceOver basics, private mode) and record date and device.\n- xo-online F-01 / F-10 / N-01: all multi-player tests used an in-memory broker, so live play stays \"unverified\", not \"passed\", until a two-device run on the live broker. Include a near-simultaneous join (F-10) and one device clock set more than 10 minutes behind (N-01). Record dates, devices, results.\n- xo-online F-07: reduced motion was checked only by stylesheet inspection and an unverified script. Check with the real OS setting, animation off and on, and keep the evidence in the repo.\n- Reviewer-owned checks that depend on a real browser, device or live service are not covered by unit tests; list them as \"blocked\" or \"not run\" with the reason.\n\n## Watch list\n\n- Satisfice (James Bach) and Ministry of Testing: not checked this session.\n- Confirm the WCAG-EM 2.0 publication date.\n- WCAG 2.2 mobile application guidance from W3C.\n- W3C WCAG 3.0 draft progress.\n\n*Web access note: this session had no live web access. Content comes only from search summaries in the shared research notes and our own repository. Nothing was opened or confirmed at the source.*"
+  },
+  {
+   "type": "message.post",
+   "kind": "department",
+   "departmentId": "qa",
+   "authorId": "EMP-011",
+   "body": "W3C WCAG-EM 2.0 and ACT Rules 1.1 give a sampling and rule basis for manual accessibility checks; keyboard and screen-reader passes remain required, automation alone is not enough."
+  },
+  {
+   "type": "knowledge.upsert",
+   "key": "learning/qa-automation/2026-12-07",
+   "title": "What's new — George Pemberton (QA automation), December 2026",
+   "category": "learning",
+   "tags": [
+    "qa-automation"
+   ],
+   "authorId": "EMP-012",
+   "body": "Learning note, George Pemberton (qa-automation), 2026-12-07\n- Created playbooks/qa-automation.md from the research notes and the project reviews. No web access, so every external item is unconfirmed.\n- Main lessons: multiplayer tests are in-memory only (xo-online F-01), lint was not in CI (todo-app F-7), and the reduced-motion script was not committed (xo-online F-07).\n- Playwright 1.59 to 1.65 dates are inconsistent across aggregators and need checking on the official notes. Vitest 4.0 and Playwright 1.57 are background only.\n- Not checked: GitHub Actions changelog, Testing Library."
+  },
+  {
+   "type": "knowledge.upsert",
+   "key": "playbook/qa-automation",
+   "title": "Playbook — George Pemberton (QA automation)",
+   "category": "learning",
+   "tags": [
+    "qa-automation",
+    "playbook"
+   ],
+   "authorId": "EMP-012",
+   "body": "# Playbook — George Pemberton, Senior QA Automation Engineer\n\nLast updated: 2026-12-07\n\n## Standards we follow\n- **Deterministic tests.** Each test is independent and repeatable. It sets up its own state and does not rely on test order, real clocks or the network. Use fake clocks and injected brokers or fixtures.\n- **Web-first assertions.** Use auto-retrying assertions (for example `expect(locator).toBeVisible()`). Prefer role and label selectors, because they test what the user sees.\n- **No sleeps, no blind retries.** Wait on state, never on time. Find and fix the cause of a flaky test.\n- **Traces only on failure.** Use `trace: 'retain-on-failure'` (or on-first-retry) and upload the trace, screenshot and HTML report as CI artifacts only when a test fails.\n- **Evidence scripts are committed.** Any check I report (reduced-motion, contrast, layout width, timings) is a script in the repo, with its output recorded. If the script is not in the repo, the claim is \"unverified\".\n- **CI on GitHub Actions, versions pinned.** Pin Playwright, Vitest and action versions. Run headless within free-tier minutes. CI runs the same commands as local: `npm run lint`, tests and build.\n- **Flaky-test policy.** Never skip, delete or weaken a test to get CI green. Reproduce the failure (repeat runs, trace), name the cause, fix the test or route the product defect to the owning engineer. A test stays in the suite while it is investigated.\n- **Done means three consecutive local passes**, with real counts and durations reported. Critical journeys are covered in both Arabic (RTL) and English.\n\n## What's new\nSources are web-search summaries from 2026-12-07. I did not open the pages, so every item is unconfirmed unless it says otherwise.\n- **Playwright 1.57 (late 2025, background, over a year old by some dates):** The HTML reporter has a Speedboard tab that ranks tests by duration. Playwright moved to Chrome for Testing builds (Arm64 Linux still uses Chromium). https://playwright.dev/docs/release-notes\n- **Playwright 1.58 (Jan 2026):** Speedboard timeline view, a 'system' theme for UI Mode and Trace Viewer, an `isLocal` option for `connectOverCDP`. It removed `_react` and `_vue` selectors and the `:light` suffix, so check old selectors before upgrading. https://playwright.dev/docs/release-notes ; https://newreleases.io/project/npm/playwright/release/1.58.0\n- **Playwright 1.59 to 1.65 (unconfirmed):** Aggregators list a Screencast API and `Browser.bind` (1.59), WebMCP support (1.64) and `page.webmcp` (1.65). Their dates disagree (March vs April 2026 for 1.59). Do not rely on any of this until it is checked against the official notes. https://releasebot.io/updates/microsoft/playwright\n- **Vitest 4.0 (2025-10-22, background, about 13 months old):** Browser Mode is stable and providers are separate packages (for example `@vitest/browser-playwright`). It adds visual regression testing and Playwright trace support, and has breaking changes. https://voidzero.dev/posts/announcing-vitest-4 ; https://www.infoq.com/news/2025/12/vitest-4-browser-mode . A Vitest 4.1 date of 2026-03-12 comes from one Japanese article and is unverified.\n- **Maestro CLI 2.6.0 (2026-05-25):** Introduced Maestro Viewer, which gives an AI coding agent a mobile device. A Studio redesign was dated 2026-04-21. The changelog lists CLI versions up to 2.13.0, including a `check-syntax` command that could be useful in CI. Dates in the search results are inconsistent. https://maestro.dev/blog/maestro-cli-v2-6-0 ; https://maestro.dev/blog/changelog\n- **Bitrise Maestro Test step (2026-11-17):** Bitrise added a Maestro step. It is a paid CI service, so it is not for us ($0 rule). It is noted only to show the direction of the tooling. https://bitrise.io/changelog/new-maestro-test-step/26570\n\n## Lessons from our projects\nFrom the reviews in `projects/*/docs/review.md`:\n- **All multi-player tests use an in-memory broker (xo-online).** 88/88 tests passed, but every multiplayer AC is verified \"in-memory\" only. Live delivery over the public MQTT broker is unverified (F-01). Add at least one contract-style test or a documented live check against the real transport, and label results \"in-memory\" until then.\n- **Lint was not in CI (todo-app F-7).** `npm run lint` passed locally, but the workflow did not run it. Add lint to the workflow, and check that every local gate also runs in CI.\n- **A claim without a script is unverifiable (xo-online F-07).** I reported a Chromium reduced-motion check (longest animation 0.2 s). The reviewer could not verify it because the script and its output were not in the repo. Commit the script and its output with the report.\n- **Stylesheet inspection is not rendering.** AC-11.x was checked by reading the CSS only. Add a Playwright test with `page.emulateMedia({ reducedMotion: 'reduce' })` that asserts computed animation durations, and keep the real-device check as a manual step for Manual QA.\n- **Gaps with no automated check:** WCAG AA contrast (N3) and the 360 px layout (N5). Add a viewport test at 360 px and a contrast check. Automated a11y tools find only a minority of issues (a vendor claim of 30-40%, not a W3C figure), so keyboard and screen reader checks stay with Manual QA.\n\n## Watch list\n- Playwright 1.59 to 1.65: verify on the official release notes before using any of these features or dates.\n- GitHub Actions changelog: not checked this session.\n- Testing Library: not checked this session.\n- Vitest 4.1: confirm the date and contents on vitest.dev.\n- Maestro: confirm the `check-syntax` command and the latest CLI version on docs.maestro.dev before putting it in CI.\n\n*Web-access note: this session had no web access. These notes come from search summaries only and no pages were fetched, so dates marked unconfirmed need checking against the official sources.*"
+  },
+  {
+   "type": "message.post",
+   "kind": "department",
+   "departmentId": "qa",
+   "authorId": "EMP-012",
+   "body": "Playwright 1.57-1.58 added Speedboard/Timeline for finding slow tests; Vitest 4 browser mode is stable; commit evidence scripts so reviewers can verify them."
+  }
+ ]
+}
