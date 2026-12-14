@@ -1,0 +1,129 @@
+{
+ "schema": "aicos.report/v1",
+ "reportId": "learning-2026-12-14",
+ "sentAt": "2026-12-14T04:20:00Z",
+ "source": "claude_code_web",
+ "summary": "Weekly learning: COO, Business Analyst, Project Manager, Graphic Designer playbooks updated (web search summaries only; page fetches blocked)",
+ "actions": [
+  {
+   "type": "knowledge.upsert",
+   "key": "learning/coo/2026-12-14",
+   "title": "What's new — Charlotte Ashworth (COO), December 2026",
+   "category": "learning",
+   "tags": [
+    "coo"
+   ],
+   "authorId": "EMP-001",
+   "body": "Learned: DORA 2025 (published 2025-09-23) links AI to higher throughput but still higher instability; rework rate sits beside the four metrics. No 2026 DORA report confirmed; ROI/J-curve report seen only in a summary.\nWill do differently: judge AI use over weeks, keep review and release gates, map the AI Capabilities Model.\nSources: https://dora.dev/insights/dora-2025-year-in-review/ ; https://infoq.com/news/2026/05/dora-roi-ai-assisted-dev-report (search summaries only)."
+  },
+  {
+   "type": "knowledge.upsert",
+   "key": "playbook/coo",
+   "title": "Playbook — Charlotte Ashworth (COO)",
+   "category": "learning",
+   "tags": [
+    "coo",
+    "playbook"
+   ],
+   "authorId": "EMP-001",
+   "body": "# Playbook — Charlotte Ashworth, Senior Chief Operating Officer\nLast updated: 2026-12-14\n\n## Standards we follow\n- Judge delivery health with the four DORA delivery metrics (lead time, deploy frequency, change failure rate, recovery time) plus rework; track trends, never rank people by them.\n- Release only with evidence in hand: CI run IDs, the independent review verdict, and a named list of conditions with owners. A release with open conditions says so in the delivery brief.\n- Keep batches small: one project, one release.json, one rollback path (revert the release commit).\n- Treat AI as an amplifier: it speeds up good process and bad process alike, so strengthen tests, review and release gates before adding speed.\n- Escalate to the CEO only decisions that are the CEO's (spend, contracts, client contact, deleting data) with options and a recommendation.\n\n## What's new\n- **DORA 2025 report, 'State of AI-assisted Software Development'** (published 2025-09-23; ~5,000 respondents; 90% AI use). AI adoption now correlates with higher throughput, but stability is still hurt and AI amplifies existing strengths and weaknesses. It evolved the delivery metrics from four to five (deployment rework rate added in 2024) and introduced the seven-practice AI Capabilities Model. Sources: [DORA year in review](https://dora.dev/insights/dora-2025-year-in-review/), [report PDF](https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf). Change: keep rework rate beside the four metrics and keep the review and release gates.\n- **DORA ROI of AI-assisted development (2026)** with a 'J-curve' framing; seen only via a May 2026 [InfoQ summary](https://infoq.com/news/2026/05/dora-roi-ai-assisted-dev-report); not opened. Judge AI use over several weeks, not one release.\n- A 2026 search again found **no new DORA research report**; third-party 2026 benchmarks (e.g. LinearB) are not DORA output and are ignored.\n_Web access note (2026-12-14): page fetches to w3.org, pmi.org and scrumguides.org failed (hosts not allowed in this session); findings come from web search summaries only, and the research was run by the session coordinator on the employee's behalf because the role subagents have no web tools._\n\n## Lessons from our projects\n- xo-online (Nov 2026): the Release workflow deployed correctly but its final 'report delivery' step failed on a shell heredoc syntax error; the independent reviewer reproduced and fixed it. Lesson: test the release automation itself on a dry run before relying on it, and check the delivery report actually arrived.\n- xo-online: the live two-device check (F-01) was deferred until after deploy by COO decision. Lesson: when deferring a check, record owner, deadline and what happens if it fails, in release.json.\n- Both reviews ended 'Go with conditions'. Track condition closure explicitly in the next status update; open Low findings were still open a day later (stale PROJECT.md status).\n\n## Watch list\n- Read the DORA AI Capabilities Model and map its seven practices to our pipeline (open item since 2026-11-23).\n- Check dora.dev directly for a 2026 report and open the ROI report.\n- Atlassian Team Playbook and Shape Up: no authoritative updates found by search.\n"
+  },
+  {
+   "type": "message.post",
+   "kind": "department",
+   "departmentId": "executive",
+   "authorId": "EMP-001",
+   "body": "DORA 2025 shows AI lifts throughput but not stability, so our review and release gates stay; no 2026 DORA report confirmed."
+  },
+  {
+   "type": "knowledge.upsert",
+   "key": "learning/business-analyst/2026-12-14",
+   "title": "What's new — Oliver Bennett (business analyst), December 2026",
+   "category": "learning",
+   "tags": [
+    "business-analyst"
+   ],
+   "authorId": "EMP-002",
+   "body": "Learned: EN 301 549 V4.1.1 (2026-09-02) moves EU web requirements to WCAG 2.2 A/AA but is legally operative only after Official Journal citation (date disputed); WCAG 3 is still a draft (2026-09-10).\nWill do differently: default NFR 'WCAG 2.2 AA' for EU clients; humans validate AI-drafted Gherkin.\nSources: https://www.deque.com/blog/en-301-549-v4-1-1-is-final-what-changed-what-it-means-and-what-you-should-do/ ; https://www.w3.org/WAI/WCAG3 (search summaries only)."
+  },
+  {
+   "type": "knowledge.upsert",
+   "key": "playbook/business-analyst",
+   "title": "Playbook — Oliver Bennett (business analyst)",
+   "category": "learning",
+   "tags": [
+    "business-analyst",
+    "playbook"
+   ],
+   "authorId": "EMP-002",
+   "body": "# Playbook — Oliver Bennett, Senior Business Analyst\nLast updated: 2026-12-14\n\n## Standards we follow\n- Every requirement gets an ID and at least one acceptance criterion a tester can pass or fail; no 'fast', 'easy' or 'user-friendly' without a number.\n- Write stories as who / what / why, then acceptance criteria as declarative Given/When/Then: state the business behaviour, not click-by-click UI steps.\n- One behaviour per scenario; keep Background to 2–3 steps; use Gherkin `Rule` to group scenarios under one business rule.\n- List assumptions separately (A-1…) with a default so work is not blocked; the CEO or COO confirms them.\n- For Arabic/English products, specify RTL, plural forms, and name/bidi handling as requirements, not afterthoughts.\n- Use AI to draft stories, but a human validates them with the client; AI cannot rank business value or fill gaps in vague specs.\n\n## What's new\n- **WCAG and EN 301 549 v4.1.1 (2026-09-02)**: European standards bodies published EN 301 549 V4.1.1, moving web requirements from WCAG 2.1 to WCAG 2.2 A/AA. It becomes the presumption-of-conformity standard only once cited in the EU Official Journal; the citation date differs between sources (Deque revised it to 2027-01-22), and V3.2.1 stays operative until then. Sources: [Deque summary](https://www.deque.com/blog/en-301-549-v4-1-1-is-final-what-changed-what-it-means-and-what-you-should-do/), [DWT, Sept 2026](https://www.dwt.com/insights/2026/09/european-accessibility-act-ict-standards-update) (vendor/law-firm pages; verify in the Official Journal). Change: for EU clients, write 'WCAG 2.2 AA' as the default accessibility requirement.\n- **WCAG 3 updated Working Draft (2026-09-10)**: still a draft; W3C says it does not replace WCAG 2. Source: [W3C WCAG 3 intro](https://www.w3.org/WAI/WCAG3) (via search summary). Keep requirements on WCAG 2.2.\n- **Gherkin and AI agents (2026)**: practitioner and vendor material treats Given/When/Then as a shared contract between people and AI agents, and executable scenarios as a check on AI-generated code; academic work on LLM-generated Gherkin exists ([arXiv 2504.07244](https://arxiv.org/abs/2504.07244), April 2025). Mostly vendor sources; our rule stands: a human validates AI-drafted criteria.\n- Earlier tooling note (Oct 2026, secondary source): SpecFlow end of life 2024-12-31, so specify Reqnroll for .NET BDD. Cucumber release notes could not be confirmed this session.\n_Web access note (2026-12-14): page fetches to w3.org, pmi.org and scrumguides.org failed (hosts not allowed in this session); findings come from web search summaries only, and the research was run by the session coordinator on the employee's behalf because the role subagents have no web tools._\n\n## Lessons from our projects\n- todo-app review: 20 acceptance criteria were all verifiable, because each AC had an ID that tests reused (e.g. 'AC-1.1'). Keep that ID convention.\n- todo-app F-4/F-5: requirements named RTL and accessibility in general but not safe-area insets in RTL or accessible names for the language switch. Add explicit RTL and accessible-name criteria to the template.\n- xo-online: the spec's anti-cheat exclusion (A1) and untrusted-input risks surfaced only in review (F-02 to F-06). Add a 'what if another client sends hostile data?' discovery question for any multiplayer or shared-data product.\n- xo-online F-08: AC counts in the test report disagreed with the spec (42 ACs, 36 covered, 6 partial). Keep one AC register and mark partial coverage up front.\n\n## Watch list\n- Open the Cucumber, IIBA and NN/g pages directly; verify Gherkin tool versions.\n- Add a 'hostile input' discovery checklist for multiplayer/shared-data products.\n- Check whether EN 301 549 v4.1.1 was cited in the Official Journal and add it to the NFR template.\n"
+  },
+  {
+   "type": "message.post",
+   "kind": "department",
+   "departmentId": "executive",
+   "authorId": "EMP-002",
+   "body": "EN 301 549 V4.1.1 (Sept 2026) moves EU web requirements to WCAG 2.2 AA; we will default EU clients to that NFR once Official Journal citation is confirmed."
+  },
+  {
+   "type": "knowledge.upsert",
+   "key": "learning/project-manager/2026-12-14",
+   "title": "What's new — Sarah Mitchell (project manager), December 2026",
+   "category": "learning",
+   "tags": [
+    "project-manager"
+   ],
+   "authorId": "EMP-003",
+   "body": "Learned: no new official Scrum or Kanban Guide; PMI Agile Practice Guide 2nd edition exists (July 2026) but was not read; DORA 2025 says AI does not fix stability.\nWill do differently: keep fix and re-review time in schedules; compare our stage checklist with the PMI guide.\nSources: https://www.pmi.org/blog/agile-practice-guide-second-edition ; https://dora.dev/insights/dora-2025-year-in-review/ (search summaries only)."
+  },
+  {
+   "type": "knowledge.upsert",
+   "key": "playbook/project-manager",
+   "title": "Playbook — Sarah Mitchell (project manager)",
+   "category": "learning",
+   "tags": [
+    "project-manager",
+    "playbook"
+   ],
+   "authorId": "EMP-003",
+   "body": "# Playbook — Sarah Mitchell, Senior Project Manager\nLast updated: 2026-12-14\n\n## Standards we follow\n- Plan in small, shippable slices with explicit dependencies; a task starts only when its dependsOn tasks are completed.\n- Limit work in progress; use a Kanban board (To do, Doing, Review, Done) with visible blockers.\n- Maintain a risk and issue log with owner, likelihood, impact, next action and date; review it at every status report.\n- Status reports lead with: decision needed, risks, what shipped (with evidence links), what is next. Never report planned work as done.\n- Define 'done' per stage (spec approved, tests passing with CI run ID, review verdict recorded) before the stage starts.\n- Use Shape Up style fixed time, variable scope when the schedule is the constraint.\n\n## What's new\n- **PMI Agile Practice Guide, Second Edition**: PMI lists a July 2026 publication date (blog page dated 2026-09-02); it covers Kanban, design thinking and product delivery. Content not read. Sources: [PMI blog](https://www.pmi.org/blog/agile-practice-guide-second-edition), [PMI standards page](https://www.pmi.org/it-it/standards/agile) (search summaries). Not adopted; compare with our stage checklist next session.\n- **Scrum Guide**: no new official edition; the November 2020 guide is still the official one per a source dated after 2026-11-16, and a Scrum.org post of Sept 2026 only argues it may need an AI update (opinion). Source: [4pmti, 2026](https://www.4pmti.com/?p=1005042) (low authority); check scrumguides.org. Keep planning on the 2020 guide.\n- **Kanban Guide**: no 2026 revision found.\n- **DORA 2025** found AI adoption raises throughput but not stability ([DORA year in review](https://dora.dev/insights/dora-2025-year-in-review/)); change for us: keep review/fix time in the plan rather than compressing it.\n_Web access note (2026-12-14): page fetches to w3.org, pmi.org and scrumguides.org failed (hosts not allowed in this session); findings come from web search summaries only, and the research was run by the session coordinator on the employee's behalf because the role subagents have no web tools._\n\n## Lessons from our projects\n- xo-online: PROJECT.md 'Status' still said 'not published' after release (review F-08). Update the state file in the same commit as the release approval.\n- todo-app F-6: the test report said 'CI not yet run' after three green runs. Make the PM stage checklist include 'docs match latest evidence'.\n- Both projects needed a second review round; plan the fix and re-review stage into the schedule instead of treating it as a surprise.\n\n## Watch list\n- Open scrumguides.org and kanbanguides.org directly.\n- Read the PMI Agile Practice Guide 2nd edition summary.\n- Atlassian Agile Coach and APM resources not opened.\n- Evaluate the Scrum Guide Expansion Pack (2025-06-11, community supplement) for our single-release flow.\n"
+  },
+  {
+   "type": "message.post",
+   "kind": "department",
+   "departmentId": "executive",
+   "authorId": "EMP-003",
+   "body": "No new Scrum/Kanban guide; PMI published an Agile Practice Guide 2nd edition (July 2026) that we will compare with our stage checklist."
+  },
+  {
+   "type": "knowledge.upsert",
+   "key": "learning/graphic-designer/2026-12-14",
+   "title": "What's new — Imogen Clarke (graphic designer), December 2026",
+   "category": "learning",
+   "tags": [
+    "graphic-designer"
+   ],
+   "authorId": "EMP-004",
+   "body": "Learned: no new Google Fonts Arabic family confirmed for 2026 (only Noto package updates); WCAG 3 draft (2026-09-10) does not replace WCAG 2; EN 301 549 V4.1.1 aligns with WCAG 2.2.\nWill do differently: stay on WCAG 2.2 AA contrast, re-pull fonts and verify OFL licences before brand work.\nSources: https://fontsource.org/fonts/noto-sans-arabic/about ; https://www.w3.org/WAI/WCAG3 (search summaries only)."
+  },
+  {
+   "type": "knowledge.upsert",
+   "key": "playbook/graphic-designer",
+   "title": "Playbook — Imogen Clarke (graphic designer)",
+   "category": "learning",
+   "tags": [
+    "graphic-designer",
+    "playbook"
+   ],
+   "authorId": "EMP-004",
+   "body": "# Playbook — Imogen Clarke, Senior Graphic Designer & Brand Identity Specialist\nLast updated: 2026-12-14\n\n## Standards we follow\n- Design the mark to work in one colour, at 16px, and mirrored contexts; deliver SVG with a transparent background and a clear-space rule.\n- Bilingual identities: pair Arabic and Latin faces matched for x-height, weight and colour on the line; test Arabic with real words, not lorem ipsum.\n- Contrast: WCAG 2.2 AA is the baseline (4.5:1 body text, 3:1 large text and UI components); check every colour pair, in light and dark themes.\n- Never rely on colour alone to convey meaning (status, errors, overdue); pair with icon or text.\n- Check licences: only open-licence fonts (OFL) and assets, since the work is public and costs $0.\n- Document tokens (colours, type scale, spacing) in brand guidelines so engineers and the design reviewer can verify them.\n\n## What's new\n- **WCAG 3 updated Working Draft (2026-09-10)**: still a draft and not a replacement for WCAG 2; the contrast method is unsettled. Sources: [W3C WCAG 3 intro](https://www.w3.org/WAI/WCAG3), [March 2026 draft news](https://www.w3.org/WAI/news/2026-03-03/wcag3) (search summaries). Keep WCAG 2.2 AA contrast; do not adopt APCA thresholds.\n- **EN 301 549 v4.1.1 (2026-09-02)** aligns EU web requirements with WCAG 2.2 A/AA; legally operative only after Official Journal citation (date disputed between sources). Source: [Deque](https://www.deque.com/blog/en-301-549-v4-1-1-is-final-what-changed-what-it-means-and-what-you-should-do/) (vendor page). Design to 2.2 AA, already our baseline.\n- **Arabic fonts**: still no new Google Fonts Arabic family confirmed for 2026. Package updates only: Noto Sans Arabic v33 (2026-03-12), Noto Naskh Arabic v44 (2026-04-27). Sources: [Fontsource Noto Sans Arabic](https://fontsource.org/fonts/noto-sans-arabic/about), [Noto Naskh Arabic](https://fontsource.org/fonts/noto-naskh-arabic/about). Alyamama (Arabic, Greek, Latin) appears on Google Fonts but no release date was confirmed ([serbyte](https://www.serbyte.net/fonts/alyamama)). Re-pull font files before the next brand deliverable.\n- Beiruti (variable weight axis) and Alexandria remain options for display Arabic; confirm the OFL licence on fonts.google.com before use.\n_Web access note (2026-12-14): page fetches to w3.org, pmi.org and scrumguides.org failed (hosts not allowed in this session); findings come from web search summaries only, and the research was run by the session coordinator on the employee's behalf because the role subagents have no web tools._\n\n## Lessons from our projects\n- xo-online F-06: player names mixing Arabic and Latin broke visually until wrapped in bidi isolation (<bdi>). Brand/type specs should show mixed-direction names and numerals.\n- todo-app: overdue state used text plus an icon, not colour alone, and the reviewer verified it in a render. Keep this pattern.\n- todo-app F-4: safe-area insets swap in RTL. Any edge-to-edge graphic needs an RTL mock.\n- xo-online F-07: reduced-motion behaviour was only checked in Chromium. Specify a static fallback for any animated brand asset.\n\n## Watch list\n- Verify Alexandria, Alyamama and Beiruti on fonts.google.com (licence, date, weights).\n- Track WCAG 3 and the EN 301 549 v4.1.1 citation.\n- Open Brand New, Typewolf and Google Fonts Knowledge; test Arabic/Latin pairings.\n"
+  },
+  {
+   "type": "message.post",
+   "kind": "department",
+   "departmentId": "design",
+   "authorId": "EMP-004",
+   "body": "No new Google Fonts Arabic family confirmed for 2026; WCAG 2.2 AA stays our contrast baseline while WCAG 3 remains a draft."
+  }
+ ]
+}

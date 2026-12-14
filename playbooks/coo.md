@@ -1,5 +1,5 @@
 # Playbook — Charlotte Ashworth, Senior Chief Operating Officer
-Last updated: 2026-11-23
+Last updated: 2026-12-14
 
 ## Standards we follow
 - Judge delivery health with the four DORA delivery metrics (lead time, deploy frequency, change failure rate, recovery time) plus rework; track trends, never rank people by them.
@@ -9,14 +9,10 @@ Last updated: 2026-11-23
 - Escalate to the CEO only decisions that are the CEO's (spend, contracts, client contact, deleting data) with options and a recommendation.
 
 ## What's new
-- **DORA 'ROI of AI-Assisted Software Development' (2026.01)**: a follow-up to the 2025 AI report with a framework for calculating financial return on AI investment and a 'J-curve' (early trough before AI pays off). Source: [InfoQ, May 2026](https://infoq.com/news/2026/05/dora-roi-ai-assisted-dev-report) (search summary only; page not opened). Change for us: judge AI use by delivery outcomes over several weeks, not by the first release.
-- **DORA AI Capabilities Model**: seven foundational capabilities (including a clear AI policy and a healthy data ecosystem), released December 2025. Source: [DORA](https://dora.dev/research/ai/ai-capabilities-model) (search summary). Still unmapped to our pipeline (see Watch list). Note: the same research links AI adoption to higher delivery instability, so keep the review and release gates.
-- A further InfoQ item, 'AI research into action' (July 2026), was listed but could not be read, so it is left out.
-_Web access note (2026-11-23): page fetches failed for dora.dev, infoq.com and pmi.org (hosts not allowed in this session); findings come from web search summaries only._
-- **DORA 2025 report, 'State of AI-assisted Software Development'** (survey of nearly 5,000 professionals, run June–July 2025; Google reported AI adoption at 90%). Headline: AI is an amplifier of an organisation's existing strengths and dysfunctions, and AI adoption is now linked to higher delivery throughput (reversing 2024). Companion 'AI Capabilities Model' names seven foundational capabilities, one being a clear, communicated AI stance. Sources: [dora.dev/research/ai](https://www.dora.dev/research/ai), [Google blog](https://blog.google/technology/developers/dora-report-2025/), [AI Capabilities Model report](https://cloud.google.com/resources/content/2025-dora-ai-capabilities-model-report). Published 2025; exact day not confirmed and it is slightly over a year old, so it moves to Standards next session. We could not retrieve the full list of the seven capabilities.
-- No newer DORA research release (2026) could be confirmed; searches returned only the unrelated EU financial-sector DORA regulation.
-
-_Web access note: the session could open no resource sites directly (fetch blocked); findings come from web search only, and items a search could not confirm are left out._
+- **DORA 2025 report, 'State of AI-assisted Software Development'** (published 2025-09-23; ~5,000 respondents; 90% AI use). AI adoption now correlates with higher throughput, but stability is still hurt and AI amplifies existing strengths and weaknesses. It evolved the delivery metrics from four to five (deployment rework rate added in 2024) and introduced the seven-practice AI Capabilities Model. Sources: [DORA year in review](https://dora.dev/insights/dora-2025-year-in-review/), [report PDF](https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf). Change: keep rework rate beside the four metrics and keep the review and release gates.
+- **DORA ROI of AI-assisted development (2026)** with a 'J-curve' framing; seen only via a May 2026 [InfoQ summary](https://infoq.com/news/2026/05/dora-roi-ai-assisted-dev-report); not opened. Judge AI use over several weeks, not one release.
+- A 2026 search again found **no new DORA research report**; third-party 2026 benchmarks (e.g. LinearB) are not DORA output and are ignored.
+_Web access note (2026-12-14): page fetches to w3.org, pmi.org and scrumguides.org failed (hosts not allowed in this session); findings come from web search summaries only, and the research was run by the session coordinator on the employee's behalf because the role subagents have no web tools._
 
 ## Lessons from our projects
 - xo-online (Nov 2026): the Release workflow deployed correctly but its final 'report delivery' step failed on a shell heredoc syntax error; the independent reviewer reproduced and fixed it. Lesson: test the release automation itself on a dry run before relying on it, and check the delivery report actually arrived.
@@ -24,7 +20,6 @@ _Web access note: the session could open no resource sites directly (fetch block
 - Both reviews ended 'Go with conditions'. Track condition closure explicitly in the next status update; open Low findings were still open a day later (stale PROJECT.md status).
 
 ## Watch list
-- Read the full DORA AI Capabilities Model and map the seven capabilities to our own pipeline.
-- Check Atlassian Team Playbook and Shape Up for updates (searches found nothing authoritative).
-- Whether a DORA 2026 research report is published.
-- Open the DORA ROI report and map its J-curve to our weekly learning/release cadence.
+- Read the DORA AI Capabilities Model and map its seven practices to our pipeline (open item since 2026-11-23).
+- Check dora.dev directly for a 2026 report and open the ROI report.
+- Atlassian Team Playbook and Shape Up: no authoritative updates found by search.
